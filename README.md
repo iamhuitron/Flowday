@@ -2,7 +2,7 @@
 
 <p align="left">
   <strong>Offline-First Cross-Platform Productivity Suite, Time-Blocking, Habit Architecture & Live Focus</strong><br>
-  Engineered by <a href="https://github.com/iamhuitron"><strong>Ian Miguel Delgado Huitrón</strong></a> · Co-Founder at <a href="https://github.com/Xaol-Studio"><strong>@Xaol-Studio</strong></a>
+  Engineered by <a href="https://github.com/iamhuitron"><strong>Ian Miguel Delgado Huitrón</strong></a> · Founder at <a href="https://github.com/Xaol-Studio"><strong>@Xaol-Studio</strong></a>
 </p>
 
 <p align="left">
@@ -18,6 +18,8 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL_v3-1D1A16?style=flat-square&labelColor=141210&logoColor=D4B87A" alt="License" /></a>
 </p>
 
+![FlowDay web preview](./assets/preview.png)
+
 > **Time-blocking, habits, and focus management in an offline-first mobile architecture.** Cross-platform mobile and web application built with **React Native + Expo (SDK 52, New Architecture)**, featuring sub-millisecond MMKV persistence, home screen widgets, live pomodoro/focus sessions, and automated signed APK delivery via GitHub Actions.
 
 ```mermaid
@@ -30,17 +32,17 @@ flowchart LR
 
 ---
 
-## ✨ Features & Architecture
+## Features & Architecture
 
 | Module | Features & Capabilities |
 |---|---|
-| **⚡ Today & Focus Mode** | Real-time ongoing block with live progress track, countdown timer, Pomodoro (25m / 50m / Full block), quick daily habit toggles, mood tracker and direct home widget launcher. |
-| **📱 Mobile Widgets** | Native Android AppWidgets (4x2 Focus Block & 2x2 Streak/Habits) powered by custom Expo Config Plugin + in-app interactive Widget Control Center. |
-| **📅 Schedule** | Time-blocking weekly templates with dynamic current-time indicator (`NowLine`), auto-scroll to current hour, and categorization balance. |
-| **🔥 Habits Tracker** | Daily tracking with streaks, 35-day consistency heatmap, best streak record, weekly completion rate, and one-tap *⚡ Complete All Today* action. |
-| **🎯 Goals & Roadmap** | Multi-phase milestones with overall progress track, priority filtering, and custom objectives. |
-| **📝 Journal & Mood** | Daily reflections, 14-day mood strip, fast keyword & tag search, and instant text/markdown export. |
-| **⚙️ Data & Backups** | JSON export/import with validation, reactive notification scheduling, tactile haptics, and theme customization. |
+| **Today & Focus Mode** | Real-time ongoing block with live progress track, countdown timer, Pomodoro (25m / 50m / Full block), quick daily habit toggles, mood tracker and direct home widget launcher. |
+| **Mobile Widgets** | Native Android AppWidgets (4x2 Focus Block & 2x2 Streak/Habits) powered by custom Expo Config Plugin + in-app interactive Widget Control Center. |
+| **Schedule** | Time-blocking weekly templates with dynamic current-time indicator (`NowLine`), auto-scroll to current hour, and categorization balance. |
+| **Habits Tracker** | Daily tracking with streaks, 35-day consistency heatmap, best streak record, weekly completion rate, and one-tap *Complete All Today* action. |
+| **Goals & Roadmap** | Multi-phase milestones with overall progress track, priority filtering, and custom objectives. |
+| **Journal & Mood** | Daily reflections, 14-day mood strip, fast keyword & tag search, and instant text/markdown export. |
+| **Data & Backups** | JSON export/import with validation, reactive notification scheduling, tactile haptics, and theme customization. |
 
 ---
 
