@@ -11,7 +11,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useStore } from '@store/index';
 import { CATEGORY_COLORS, CATEGORY_ICONS } from '@constants/index';
-import { Activity, DayOfWeek } from '@types/index';
+import { Activity, DayOfWeek } from '@/types/index';
 import { formatDuration, timeToMinutes, uid } from '@utils/index';
 
 const DAY_OPTIONS: { key: DayOfWeek; label: string; short: string }[] = [

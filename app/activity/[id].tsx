@@ -11,7 +11,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { CATEGORY_COLORS, CATEGORY_ICONS } from '@constants/index';
 import { useStore } from '@store/index';
-import { Activity, ActivityCategory } from '@types/index';
+import { Activity, ActivityCategory } from '@/types/index';
 import { formatDuration, timeToMinutes, uid } from '@utils/index';
 
 const CATEGORY_LABELS: Record<ActivityCategory, string> = {

@@ -115,7 +115,7 @@ function EntryEditor({
   const fadeAnim  = useRef(new Animated.Value(0)).current;
 
   const [text,     setText]     = useState(entry?.text ?? '');
-  const [mood,     setMood]     = useState<number | undefined>(entry?.mood);
+  const [mood,     setMood]     = useState<JournalEntry['mood']>(entry?.mood);
   const [selTags,  setSelTags]  = useState<string[]>(entry?.tags?.filter((t) => t !== 'mood') ?? []);
 
   // Sync fields when entry changes
@@ -167,7 +167,7 @@ function EntryEditor({
             return (
               <TouchableOpacity
                 key={m}
-                onPress={() => setMood(selected ? undefined : i + 1)}
+                onPress={() => setMood(selected ? undefined : ((i + 1) as JournalEntry['mood']))}
                 style={[s.editorMoodBtn, selected && { borderColor: MOOD_COLORS[i], backgroundColor: MOOD_COLORS[i] + '18' }]}
                 activeOpacity={0.7}
               >
@@ -512,6 +512,9 @@ const s = StyleSheet.create({
   moodLabel:         { fontFamily: MONO, fontSize: 7, textAlign: 'center' },
   editorTagsRow:     { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 16 },
   tagChip:           { paddingHorizontal: 10, paddingVertical: 6, borderRadius: 99, borderWidth: 1, borderColor: '#26262f', backgroundColor: '#1a1a1f' },
+  tagChipActive:     { borderColor: '#7c6aff', backgroundColor: 'rgba(124,106,255,.15)' },
+  tagChipTxt:        { fontFamily: MONO, fontSize: 11, color: '#9ca3af' },
+  tagChipTxtActive:  { color: '#eeeef5' },
   editorInput:       { backgroundColor: '#1a1a1f', borderWidth: 1, borderColor: '#26262f', borderRadius: 12, padding: 14, color: '#eeeef5', fontSize: 14, lineHeight: 22, minHeight: 120 },
   exportBtn:         { width: 34, height: 34, borderRadius: 10, backgroundColor: '#141418', borderWidth: 1, borderColor: '#26262f', alignItems: 'center', justifyContent: 'center' },
   searchBarWrap:     { flexDirection: 'row', alignItems: 'center', marginHorizontal: 16, marginTop: 14, marginBottom: 8, backgroundColor: '#141418', borderWidth: 1, borderColor: '#26262f', borderRadius: 12, paddingHorizontal: 12 },
