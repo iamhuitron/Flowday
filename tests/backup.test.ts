@@ -63,7 +63,19 @@ describe('backup service', () => {
       error: 'El archivo no es un respaldo válido de FlowDay.',
     });
 
+    mockRead.mockResolvedValue('null');
+    expect(await pickAndParseBackup()).toEqual({
+      ok: false,
+      error: 'El archivo no es un respaldo válido de FlowDay.',
+    });
+
     mockRead.mockResolvedValue(JSON.stringify({ app: 'FlowDay', version: '3.0.0', data: { templates: 'nope', habits: [] } }));
+    expect(await pickAndParseBackup()).toEqual({
+      ok: false,
+      error: 'El respaldo está incompleto o corrupto.',
+    });
+
+    mockRead.mockResolvedValue(JSON.stringify({ app: 'FlowDay', version: '3.0.0', data: { templates: [], habits: [] } }));
     expect(await pickAndParseBackup()).toEqual({
       ok: false,
       error: 'El respaldo está incompleto o corrupto.',
