@@ -3,7 +3,7 @@ import { persist } from 'zustand/middleware';
 import {
   AppState, DayTemplate, Habit, HabitLog,
   Task, JournalEntry, AppSettings,
-} from '@types/index';
+} from '@/types/index';
 import {
   DEFAULT_SETTINGS, DEFAULT_TEMPLATES, DEFAULT_HABITS,
 } from '@constants/index';

@@ -1,4 +1,4 @@
-import { DayTemplate, AppSettings } from '@types/index';
+import { DayTemplate, AppSettings } from '@/types/index';
 
 // ─── Activity category → color ───────────────────────────────────────────────
 export const CATEGORY_COLORS: Record<string, string> = {

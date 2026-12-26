@@ -6,7 +6,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useStore } from '@store/index';
-import { Habit, DayOfWeek } from '@types/index';
+import { Habit, DayOfWeek } from '@/types/index';
 import { uid } from '@utils/index';
 
 const MONO = Platform.select({ ios: 'Menlo', android: 'monospace', default: 'monospace' });
