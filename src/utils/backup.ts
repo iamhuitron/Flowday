@@ -72,12 +72,18 @@ export async function pickAndParseBackup(): Promise<ImportResult> {
     const parsed = JSON.parse(raw);
 
     // Validación básica de estructura
-    if (parsed.app !== 'FlowDay' || !parsed.data || !parsed.version) {
+    if (!parsed || typeof parsed !== 'object' || parsed.app !== 'FlowDay' || !parsed.data || typeof parsed.data !== 'object' || !parsed.version) {
       return { ok: false, error: 'El archivo no es un respaldo válido de FlowDay.' };
     }
 
     const { data } = parsed;
-    if (!Array.isArray(data.templates) || !Array.isArray(data.habits)) {
+    if (
+      !Array.isArray(data.templates) ||
+      !Array.isArray(data.habits) ||
+      !Array.isArray(data.habitLogs) ||
+      !Array.isArray(data.tasks) ||
+      !Array.isArray(data.journal)
+    ) {
       return { ok: false, error: 'El respaldo está incompleto o corrupto.' };
     }
 
