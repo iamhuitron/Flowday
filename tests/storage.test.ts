@@ -50,8 +50,8 @@ describe('platformStorage (web adapter)', () => {
       },
     });
     const storage = platformStorage!;
-    expect(await storage.getItem('flowday-test')).toBeNull();
-    await expect(storage.setItem('flowday-test', { state: {}, version: 0 })).resolves.toBeUndefined();
-    await expect(storage.removeItem('flowday-test')).resolves.toBeUndefined();
+    expect(storage.getItem('flowday-test')).toBeNull();
+    expect(() => storage.setItem('flowday-test', { state: {}, version: 0 })).not.toThrow();
+    expect(() => storage.removeItem('flowday-test')).not.toThrow();
   });
 });
