@@ -1,4 +1,4 @@
-import { useRef, useState, useCallback } from 'react';
+import { useRef, useState, useCallback, useEffect } from 'react';
 import {
   View, Text, ScrollView, TouchableOpacity, TextInput,
   StyleSheet, Platform, Animated, Alert, KeyboardAvoidingView,
@@ -119,19 +119,21 @@ function EntryEditor({
   const [selTags,  setSelTags]  = useState<string[]>(entry?.tags?.filter((t) => t !== 'mood') ?? []);
 
   // Sync fields when entry changes
-  useCallback(() => {
+  useEffect(() => {
     setText(entry?.text ?? '');
     setMood(entry?.mood);
     setSelTags(entry?.tags?.filter((t) => t !== 'mood') ?? []);
   }, [entry]);
 
-  if (visible) {
-    Animated.spring(slideAnim, { toValue: 0,   useNativeDriver: true, tension: 70, friction: 12 }).start();
-    Animated.timing(fadeAnim,  { toValue: 1,   duration: 200, useNativeDriver: true }).start();
-  } else {
-    Animated.timing(slideAnim, { toValue: 600, duration: 250, useNativeDriver: true }).start();
-    Animated.timing(fadeAnim,  { toValue: 0,   duration: 200, useNativeDriver: true }).start();
-  }
+  useEffect(() => {
+    if (visible) {
+      Animated.spring(slideAnim, { toValue: 0,   useNativeDriver: true, tension: 70, friction: 12 }).start();
+      Animated.timing(fadeAnim,  { toValue: 1,   duration: 200, useNativeDriver: true }).start();
+    } else {
+      Animated.timing(slideAnim, { toValue: 600, duration: 250, useNativeDriver: true }).start();
+      Animated.timing(fadeAnim,  { toValue: 0,   duration: 200, useNativeDriver: true }).start();
+    }
+  }, [visible, slideAnim, fadeAnim]);
 
   const toggleTag = (tag: string) =>
     setSelTags((prev) => prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]);

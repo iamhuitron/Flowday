@@ -88,13 +88,15 @@ function HabitStatsDrawer({ habit, visible, onClose, onEdit }:
   const rate      = Math.round((doneCount / data.length) * 100);
   const maxBar    = 36;
 
-  if (visible) {
-    Animated.spring(slideAnim, { toValue:0, useNativeDriver:true, tension:70, friction:12 }).start();
-    Animated.timing(fadeAnim,  { toValue:1, duration:180, useNativeDriver:true }).start();
-  } else {
-    Animated.timing(slideAnim, { toValue:500, duration:220, useNativeDriver:true }).start();
-    Animated.timing(fadeAnim,  { toValue:0,   duration:180, useNativeDriver:true }).start();
-  }
+  useEffect(() => {
+    if (visible) {
+      Animated.spring(slideAnim, { toValue:0, useNativeDriver:true, tension:70, friction:12 }).start();
+      Animated.timing(fadeAnim,  { toValue:1, duration:180, useNativeDriver:true }).start();
+    } else {
+      Animated.timing(slideAnim, { toValue:500, duration:220, useNativeDriver:true }).start();
+      Animated.timing(fadeAnim,  { toValue:0,   duration:180, useNativeDriver:true }).start();
+    }
+  }, [visible, slideAnim, fadeAnim]);
 
   if (!habit) return null;
 
