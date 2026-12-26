@@ -112,7 +112,7 @@ function HabitStatsDrawer({ habit, visible, onClose, onEdit }:
           <View style={[s.statsIconWrap, { backgroundColor: color+'18' }]}>
             <Text style={{ fontSize:26 }}>{habit.icon}</Text>
           </View>
-          <View style={{ flex:1 }}>
+          <View style={{ flex:1, minWidth:0 }}>
             <Text style={s.statsHabitName}>{habit.name}</Text>
             <Text style={s.statsHabitDays}>
               {habit.targetDays.length===7 ? 'Todos los días'
@@ -322,7 +322,7 @@ export default function HabitsScreen() {
   return (
     <SafeAreaView style={s.container}>
       <View style={s.header}>
-        <View>
+        <View style={s.headerLeft}>
           <Text style={s.headerTitle}>Hábitos</Text>
           <Text style={s.headerSub}>{hdrSub}</Text>
         </View>
@@ -400,7 +400,8 @@ export default function HabitsScreen() {
 // ─── Styles ───────────────────────────────────────────────────────────────────
 const s = StyleSheet.create({
   container:      { flex:1, backgroundColor:'#0c0c0f' },
-  header:         { flexDirection:'row', alignItems:'center', justifyContent:'space-between', paddingHorizontal:20, paddingTop:16, paddingBottom:14, borderBottomWidth:1, borderBottomColor:'#26262f' },
+  header:         { flexDirection:'row', alignItems:'center', justifyContent:'space-between', gap:12, paddingHorizontal:20, paddingTop:16, paddingBottom:14, borderBottomWidth:1, borderBottomColor:'#26262f' },
+  headerLeft:     { flex:1, minWidth:0 },
   headerTitle:    { fontSize:18, fontWeight:'600', color:'#eeeef5', letterSpacing:-0.3 },
   headerSub:      { fontFamily:MONO, fontSize:10, color:'#55556a', marginTop:2 },
   streakChip:     { flexDirection:'row', alignItems:'center', gap:5, borderWidth:1, borderRadius:99, paddingHorizontal:13, paddingVertical:6 },
@@ -431,16 +432,16 @@ const s = StyleSheet.create({
   statVal:        { fontFamily:MONO, fontSize:20, fontWeight:'700' },
   statSub:        { fontSize:10, color:'#55556a', marginTop:3 },
   scroll:         { flex:1 },
-  secHeaderRow:   { flexDirection:'row', justifyContent:'space-between', alignItems:'center', paddingRight:20 },
-  completeAllBtn: { paddingHorizontal:8, paddingVertical:4, borderRadius:6, backgroundColor:'rgba(74,222,128,0.1)', borderWidth:1, borderColor:'rgba(74,222,128,0.3)' },
+  secHeaderRow:   { flexDirection:'row', flexWrap:'wrap', justifyContent:'space-between', alignItems:'center', gap:8, paddingHorizontal:20, paddingTop:14, paddingBottom:8 },
+  completeAllBtn: { flexShrink:0, paddingHorizontal:8, paddingVertical:4, borderRadius:6, backgroundColor:'rgba(74,222,128,0.1)', borderWidth:1, borderColor:'rgba(74,222,128,0.3)' },
   completeAllTxt: { fontFamily:MONO, fontSize:9, fontWeight:'700', color:'#4ade80', letterSpacing:0.8 },
-  secLabel:       { fontFamily:MONO, fontSize:9, color:'#55556a', letterSpacing:0.12, paddingHorizontal:20, paddingTop:14, paddingBottom:8 },
+  secLabel:       { flexShrink:1, fontFamily:MONO, fontSize:9, color:'#55556a', letterSpacing:0.12 },
   habitCard:      { borderRadius:14, borderWidth:1, padding:14, flexDirection:'row', alignItems:'center', gap:12 },
   habitIconWrap:  { width:38, height:38, borderRadius:10, backgroundColor:'#1c1c22', alignItems:'center', justifyContent:'center', flexShrink:0 },
   habitIcon:      { fontSize:20 },
   habitBody:      { flex:1, minWidth:0 },
   habitName:      { fontSize:13, fontWeight:'500', color:'#eeeef5' },
-  habitMeta:      { flexDirection:'row', alignItems:'center', gap:8, marginTop:4 },
+  habitMeta:      { flexDirection:'row', flexWrap:'wrap', alignItems:'center', gap:8, rowGap:4, marginTop:4 },
   habitStreak:    { fontFamily:MONO, fontSize:10, color:'#55556a' },
   dotsRow:        { flexDirection:'row', gap:3 },
   miniDot:        { width:5, height:5, borderRadius:2.5 },
