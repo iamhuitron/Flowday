@@ -456,7 +456,7 @@ const s = StyleSheet.create({
   statsDrawer:    { position:'absolute', bottom:0, left:0, right:0, backgroundColor:'#141418', borderTopLeftRadius:22, borderTopRightRadius:22, borderTopWidth:1, borderTopColor:'#26262f', padding:20, paddingBottom:40, zIndex:20 },
   drawerHandle:   { width:36, height:3, backgroundColor:'#26262f', borderRadius:99, alignSelf:'center', marginBottom:16 },
   drawerClose:    { position:'absolute', top:16, right:16, width:28, height:28, borderRadius:14, backgroundColor:'#1c1c22', borderWidth:1, borderColor:'#26262f', alignItems:'center', justifyContent:'center' },
-  statsHeader:    { flexDirection:'row', alignItems:'center', gap:12, marginBottom:16 },
+  statsHeader:    { flexDirection:'row', alignItems:'center', gap:12, marginBottom:16, paddingRight:36 },
   statsIconWrap:  { width:48, height:48, borderRadius:14, alignItems:'center', justifyContent:'center', flexShrink:0 },
   statsHabitName: { fontSize:18, fontWeight:'600', color:'#eeeef5' },
   statsHabitDays: { fontFamily:MONO, fontSize:10, color:'#55556a', marginTop:2 },
