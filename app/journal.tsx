@@ -49,7 +49,7 @@ function MoodStrip({ journal }: { journal: JournalEntry[] }) {
                 isToday && s.moodDayCircleToday,
                 mood && { backgroundColor: MOOD_COLORS[mood - 1] + '22', borderColor: MOOD_COLORS[mood - 1] + '66' },
               ]}>
-                <Text style={{ fontSize: mood ? 14 : 10, color: mood ? undefined : '#26262f' }}>
+                <Text style={{ fontSize: mood ? 12 : 9, color: mood ? undefined : '#26262f' }}>
                   {mood ? MOODS[mood - 1] : '·'}
                 </Text>
               </View>
@@ -464,10 +464,10 @@ const s = StyleSheet.create({
   // Mood strip
   moodStrip:         { paddingHorizontal: 16, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: '#26262f' },
   moodStripTitle:    { fontFamily: MONO, fontSize: 9, color: '#55556a', marginBottom: 10 },
-  moodStripRow:      { flexDirection: 'row', justifyContent: 'space-between' },
-  moodDay:           { alignItems: 'center', gap: 4 },
+  moodStripRow:      { flexDirection: 'row', justifyContent: 'space-between', gap: 2 },
+  moodDay:           { flex: 1, minWidth: 0, alignItems: 'center', gap: 4 },
   moodDayNum:        { fontFamily: MONO, fontSize: 9, color: '#55556a' },
-  moodDayCircle:     { width: 28, height: 28, borderRadius: 14, backgroundColor: '#141418', borderWidth: 1, borderColor: '#26262f', alignItems: 'center', justifyContent: 'center' },
+  moodDayCircle:     { width: 22, height: 22, borderRadius: 11, backgroundColor: '#141418', borderWidth: 1, borderColor: '#26262f', alignItems: 'center', justifyContent: 'center' },
   moodDayCircleToday:{ borderColor: '#7c6aff' },
   // Stats
   statsRow:          { flexDirection: 'row', gap: 8, paddingHorizontal: 16, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: '#26262f' },
